@@ -64,3 +64,29 @@ revealElements.forEach((el) => revealObserver.observe(el));
 
 // Dynamic year in footer
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Shooting star every 5 seconds
+const starsLayer = document.getElementById('starsLayer');
+const SHOOTING_STAR_INTERVAL = 5000;
+
+function spawnShootingStar() {
+  if (!starsLayer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  const star = document.createElement('span');
+  star.className = 'shooting-star';
+
+  const startX = Math.random() * 25 + 5;
+  const startY = Math.random() * 25 + 65;
+
+  star.style.left = `${startX}%`;
+  star.style.top = `${startY}%`;
+
+  starsLayer.appendChild(star);
+
+  star.addEventListener('animationend', () => star.remove(), { once: true });
+}
+
+spawnShootingStar();
+setInterval(spawnShootingStar, SHOOTING_STAR_INTERVAL);
