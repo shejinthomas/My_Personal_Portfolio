@@ -43,7 +43,7 @@ sections.forEach((section) => observerNav.observe(section));
 
 // Scroll reveal animations
 const revealElements = document.querySelectorAll(
-  '.section__header, .about__grid, .skills__grid, .projects__grid, .contact__inner'
+  '.section__header, .about__grid, .skills__grid, .experience__list, .projects__grid, .education__grid, .contact__inner'
 );
 
 revealElements.forEach((el) => el.classList.add('reveal'));
